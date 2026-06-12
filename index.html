@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>leralera — Fine Line & Tattoo Studio</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom CSS file wrapper -->
+  <link rel="stylesheet" href="./style.css">
+  
+  <!-- Lucide Icons Custom setup -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-zinc-900 relative min-h-screen selection:bg-black selection:text-white">
+
+  <!-- Header Navigation -->
+  <header id="header" class="fixed top-0 left-0 w-full z-50 border-b border-zinc-200 bg-white/90 backdrop-blur-md transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#hero" class="text-xl tracking-[0.25em] font-light font-display uppercase hover:text-zinc-600 text-zinc-900 transition">
+        leralera
+      </a>
+      
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center space-x-10 text-xs tracking-widest uppercase font-mono text-zinc-500">
+        <a href="#portfolio" class="hover:text-black transition">Портфолио</a>
+        <a href="#calculator" class="hover:text-black transition">Калькулятор</a>
+        <a href="#care" class="hover:text-black transition">Уход</a>
+        <a href="#reviews" class="hover:text-black transition">Отзывы</a>
+        <a href="#faq" class="hover:text-black transition">FAQ</a>
+        <a href="#contacts" class="hover:text-black transition">Контакты</a>
+      </nav>
+
+      <!-- CTA Book Button -->
+      <div class="hidden md:flex items-center space-x-4">
+        <a href="#contacts" class="bg-black text-white text-xs uppercase tracking-widest font-mono font-medium px-5 py-2.5 rounded-none hover:bg-zinc-800 transition">
+          Записаться
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-zinc-500 hover:text-black focus:outline-none" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 bg-white/95 z-40 flex flex-col justify-center items-center space-y-8 transform translate-x-full transition-transform duration-500 ease-out md:hidden">
+    <button id="close-drawer-btn" class="absolute top-6 right-6 text-zinc-500 hover:text-black">
+      <i data-lucide="x" class="w-7 h-7"></i>
+    </button>
+    <nav class="flex flex-col text-center space-y-6 text-lg tracking-[0.2em] uppercase font-display font-light">
+      <a href="#portfolio" class="mobile-nav-link text-zinc-500 hover:text-black transition">Портфолио</a>
+      <a href="#calculator" class="mobile-nav-link text-zinc-500 hover:text-black transition">Калькулятор</a>
+      <a href="#care" class="mobile-nav-link text-zinc-500 hover:text-black transition">Уход</a>
+      <a href="#reviews" class="mobile-nav-link text-zinc-500 hover:text-black transition">Отзывы</a>
+      <a href="#faq" class="mobile-nav-link text-zinc-500 hover:text-black transition">FAQ</a>
+      <a href="#contacts" class="mobile-nav-link text-zinc-500 hover:text-black transition">Контакты</a>
+    </nav>
+    <a href="#contacts" class="mobile-nav-link bg-black text-white text-xs uppercase tracking-widest font-mono px-8 py-3.5 mt-4">
+      Записаться на сеанс
+    </a>
+  </div>
+
+  <!-- Hero Heroine Section -->
+  <section id="hero" class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden flex flex-col justify-center min-h-[90vh]">
+    <!-- Ambient mesh glow background -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-100/50 via-white to-white -z-10"></div>
+    <div class="absolute top-0 right-[15%] w-96 h-96 bg-zinc-200/20 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Hero Info -->
+      <div class="lg:col-span-7 space-y-8">
+        <div class="inline-flex items-center space-x-2 px-3 py-1.5 bg-zinc-100 border border-zinc-200 rounded-none">
+          <span class="w-1.5 h-1.5 bg-black rounded-full animate-ping"></span>
+          <span class="text-[10px] tracking-widest font-mono text-zinc-650 uppercase">Свободные даты на июнь</span>
+        </div>
+
+        <h1 class="text-5xl sm:text-7xl lg:text-8xl font-display font-black tracking-tight leading-none text-zinc-950">
+          Изящная графика<br>
+          <span class="font-serif italic font-light text-zinc-600">на вашей коже</span>
+        </h1>
+
+        <p class="text-zinc-600 text-sm md:text-base leading-relaxed max-w-lg">
+          Лисные переплетения, выверенная микрореалистичная геометрия и тончайшие воздушные линии в Санкт-Петербурге. Индивидуальный дизайн, медицинская безопасность и исключительная детализация.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <a href="#contacts" class="bg-black text-white px-8 py-4 text-xs font-mono tracking-widest uppercase font-medium hover:bg-zinc-800 text-center transition-luxury">
+            Обсудить эскиз
+          </a>
+          <a href="#portfolio" class="border border-zinc-200 px-8 py-4 text-xs font-mono tracking-widest uppercase hover:bg-zinc-50 text-center transition-luxury text-zinc-700 hover:text-black">
+            Смотреть работы
+          </a>
+        </div>
+
+        <!-- Quick benefits -->
+        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-zinc-200">
+          <div>
+            <div class="text-xl sm:text-2xl font-display font-light text-zinc-950">6+</div>
+            <div class="text-[10px] font-mono tracking-wider text-zinc-500 uppercase mt-1">Лет практики</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-display font-light text-zinc-950">1200+</div>
+            <div class="text-[10px] font-mono tracking-wider text-zinc-500 uppercase mt-1">Клиентов</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-display font-light text-zinc-950">100%</div>
+            <div class="text-[10px] font-mono tracking-wider text-zinc-500 uppercase mt-1">Медицинская стерильность</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right image showcase layout -->
+      <div class="lg:col-span-5 relative mt-8 lg:mt-0">
+        <div class="aspect-[4/5] bg-zinc-50 border border-zinc-200 group overflow-hidden relative">
+          <!-- Artist work mockup cover -->
+          <img src="https://images.unsplash.com/photo-1590247813693-5541d1c609fd?auto=format&fit=crop&q=80&w=1000" 
+               alt="Tattoo Process" 
+               class="w-full h-full object-cover grayscale opacity-90 hover:scale-105 hover:opacity-100 transition duration-1000"
+               referrerpolicy="no-referrer">
+          
+          <!-- Accent banner detail overlay -->
+          <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-zinc-200 p-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-mono text-zinc-500 tracking-widest uppercase">Последний сеанс</p>
+                <h4 class="text-xs tracking-wider uppercase font-display font-medium mt-1 text-zinc-950">«Анатомия пиона» • 14 см</h4>
+              </div>
+              <span class="text-[10px] font-mono text-zinc-500">Fine Line</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Portfolio Gallery Section -->
+  <section id="portfolio" class="py-24 border-t border-zinc-200 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <p class="text-[10px] font-mono text-zinc-500 tracking-[0.2em] uppercase mb-3">Избранные сеансы</p>
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-zinc-950">Галерея воплощенных идей</h2>
+        </div>
+        
+        <!-- Filter Category Tabs -->
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <button onclick="filterPortfolio('all')" class="portfolio-tab px-4 py-2 border border-black bg-black text-white tracking-wider transition-all duration-300">
+            Все работы
+          </button>
+          <button onclick="filterPortfolio('botany')" class="portfolio-tab px-4 py-2 border border-zinc-200 text-zinc-600 hover:text-black hover:border-zinc-400 tracking-wider transition-all duration-300">
+            Ботаника
+          </button>
+          <button onclick="filterPortfolio('geometry')" class="portfolio-tab px-4 py-2 border border-zinc-200 text-zinc-600 hover:text-black hover:border-zinc-400 tracking-wider transition-all duration-300">
+            Геометрия
+          </button>
+          <button onclick="filterPortfolio('micro')" class="portfolio-tab px-4 py-2 border border-zinc-200 text-zinc-600 hover:text-black hover:border-zinc-400 tracking-wider transition-all duration-300">
+            Микрореализм
+          </button>
+          <button onclick="filterPortfolio('graphics')" class="portfolio-tab px-4 py-2 border border-zinc-200 text-zinc-600 hover:text-black hover:border-zinc-400 tracking-wider transition-all duration-300">
+            Графика
+          </button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid Items (Each item is interactive to open lightbox) -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="portfolio-card group border border-zinc-200 bg-zinc-50/50 overflow-hidden cursor-pointer" data-category="botany" onclick="openLightbox(0)">
+          <div class="aspect-square w-full overflow-hidden relative">
+            <img class="portfolio-img w-full h-full object-cover grayscale group-hover:scale-105 group-hover:grayscale-0 transition duration-700"
+                 src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=600" 
+                 alt="Tattoo botany peony" referrerpolicy="no-referrer">
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-zinc-200 px-2 py-1 text-[9px] font-mono uppercase tracking-widest text-zinc-650">
+              Peony & Herbs
+            </div>
+          </div>
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase font-mono tracking-wider font-medium text-zinc-900">Ботанический букет</h3>
+              <p class="text-[10px] text-zinc-500 uppercase mt-1">Тонкие линии • 18 см</p>
+            </div>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-zinc-400 group-hover:text-black transition"></i>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="portfolio-card group border border-zinc-200 bg-zinc-50/50 overflow-hidden cursor-pointer" data-category="geometry" onclick="openLightbox(1)">
+          <div class="aspect-square w-full overflow-hidden relative">
+            <img class="portfolio-img w-full h-full object-cover grayscale group-hover:scale-105 group-hover:grayscale-0 transition duration-700" 
+                 src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=600" 
+                 alt="Tattoo geometry" referrerpolicy="no-referrer">
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-zinc-200 px-2 py-1 text-[9px] font-mono uppercase tracking-widest text-zinc-650">
+              Geometry Math
+            </div>
+          </div>
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase font-mono tracking-wider font-medium text-zinc-900">Космические пересечения</h3>
+              <p class="text-[10px] text-zinc-500 uppercase mt-1">Абстракция • 12 см</p>
+            </div>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-zinc-400 group-hover:text-black transition"></i>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="portfolio-card group border border-zinc-200 bg-zinc-50/50 overflow-hidden cursor-pointer" data-category="micro" onclick="openLightbox(2)">
+          <div class="aspect-square w-full overflow-hidden relative">
+            <img class="portfolio-img w-full h-full object-cover grayscale group-hover:scale-105 group-hover:grayscale-0 transition duration-700" 
+                 src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&q=80&w=600" 
+                 alt="Tattoo microrealism wing" referrerpolicy="no-referrer">
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-zinc-200 px-2 py-1 text-[9px] font-mono uppercase tracking-widest text-zinc-650">
+              Microrealism
+            </div>
+          </div>
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase font-mono tracking-wider font-medium text-zinc-900">Крыло ангела</h3>
+              <p class="text-[10px] text-zinc-500 uppercase mt-1">Высокая контрастность • 8 см</p>
+            </div>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-zinc-400 group-hover:text-black transition"></i>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="portfolio-card group border border-zinc-200 bg-zinc-50/50 overflow-hidden cursor-pointer" data-category="graphics" onclick="openLightbox(3)">
+          <div class="aspect-square w-full overflow-hidden relative">
+            <img class="portfolio-img w-full h-full object-cover grayscale group-hover:scale-105 group-hover:grayscale-0 transition duration-700" 
+                 src="https://images.unsplash.com/photo-1560707303-4e980c87f846?auto=format&fit=crop&q=80&w=600" 
+                 alt="Tattoo graphics snake" referrerpolicy="no-referrer">
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-zinc-200 px-2 py-1 text-[9px] font-mono uppercase tracking-widest text-zinc-650">
+              Graphics Serpent
+            </div>
+          </div>
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase font-mono tracking-wider font-medium text-zinc-900">Мифический змей</h3>
+              <p class="text-[10px] text-zinc-500 uppercase mt-1">Гравюра • 15 см</p>
+            </div>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-zinc-400 group-hover:text-black transition"></i>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="portfolio-card group border border-zinc-200 bg-zinc-50/50 overflow-hidden cursor-pointer" data-category="botany" onclick="openLightbox(4)">
+          <div class="aspect-square w-full overflow-hidden relative">
+            <img class="portfolio-img w-full h-full object-cover grayscale group-hover:scale-105 group-hover:grayscale-0 transition duration-700" 
+                 src="https://images.unsplash.com/photo-1512413313929-a410b2a1e6a0?auto=format&fit=crop&q=80&w=600" 
+                 alt="Tattoo Botany branch" referrerpolicy="no-referrer">
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-zinc-200 px-2 py-1 text-[9px] font-mono uppercase tracking-widest text-zinc-650">
+              Botany Leaf
+            </div>
+          </div>
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase font-mono tracking-wider font-medium text-zinc-900">Ветка папоротника</h3>
+              <p class="text-[10px] text-zinc-500 uppercase mt-1">Олицетворение • 10 см</p>
+            </div>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-zinc-400 group-hover:text-black transition"></i>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="portfolio-card group border border-zinc-200 bg-zinc-50/50 overflow-hidden cursor-pointer" data-category="graphics" onclick="openLightbox(5)">
+          <div class="aspect-square w-full overflow-hidden relative">
+            <img class="portfolio-img w-full h-full object-cover grayscale group-hover:scale-105 group-hover:grayscale-0 transition duration-700" 
+                 src="https://images.unsplash.com/photo-1536329583941-14287ec6fc4e?auto=format&fit=crop&q=80&w=600" 
+                 alt="Tattoo graphics lunar moon" referrerpolicy="no-referrer">
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-zinc-200 px-2 py-1 text-[9px] font-mono uppercase tracking-widest text-zinc-650">
+              Phases Of Moon
+            </div>
+          </div>
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase font-mono tracking-wider font-medium text-zinc-900">Лунные фазы</h3>
+              <p class="text-[10px] text-zinc-500 uppercase mt-1">Орнамент • 22 см</p>
+            </div>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-zinc-400 group-hover:text-black transition"></i>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="portfolio-card group border border-zinc-200 bg-zinc-50/50 overflow-hidden cursor-pointer" data-category="micro" onclick="openLightbox(6)">
+          <div class="aspect-square w-full overflow-hidden relative">
+            <img class="portfolio-img w-full h-full object-cover grayscale group-hover:scale-105 group-hover:grayscale-0 transition duration-700" 
+                 src="https://images.unsplash.com/photo-1504198266287-1659872e6590?auto=format&fit=crop&q=80&w=600" 
+                 alt="Tattoo microrealism compass" referrerpolicy="no-referrer">
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-zinc-200 px-2 py-1 text-[9px] font-mono uppercase tracking-widest text-zinc-650">
+              Vintage Compass
+            </div>
+          </div>
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase font-mono tracking-wider font-medium text-zinc-900">Старинный компас</h3>
+              <p class="text-[10px] text-zinc-500 uppercase mt-1">Микродетализация • 6 см</p>
+            </div>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-zinc-400 group-hover:text-black transition"></i>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="portfolio-card group border border-zinc-200 bg-zinc-50/50 overflow-hidden cursor-pointer" data-category="geometry" onclick="openLightbox(7)">
+          <div class="aspect-square w-full overflow-hidden relative">
+            <img class="portfolio-img w-full h-full object-cover grayscale group-hover:scale-105 group-hover:grayscale-0 transition duration-700" 
+                 src="https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?auto=format&fit=crop&q=80&w=600" 
+                 alt="Tattoo geometry crystal" referrerpolicy="no-referrer">
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-zinc-200 px-2 py-1 text-[9px] font-mono uppercase tracking-widest text-zinc-650">
+              Crystal Matrix
+            </div>
+          </div>
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase font-mono tracking-wider font-medium text-zinc-900">Кристаллический куб</h3>
+              <p class="text-[10px] text-zinc-500 uppercase mt-1">3D Геометрия • 11 см</p>
+            </div>
+            <i data-lucide="zoom-in" class="w-4 h-4 text-zinc-400 group-hover:text-black transition"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Customizer Cost Calculator Section -->
+  <section id="calculator" class="py-24 bg-zinc-50/50 border-t border-zinc-200 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Side: Customizer Inputs -->
+        <div class="lg:col-span-7 space-y-10">
+          <div>
+            <p class="text-[10px] font-mono text-zinc-500 tracking-[0.2em] uppercase mb-3">Онлайн калькулятор</p>
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-zinc-950">Персонализируйте свой сеанс</h2>
+            <p class="text-zinc-600 text-xs mt-3 leading-relaxed">
+              Оцените ориентировочную стоимость и продолжительность времени нанесения татуировки, настроив спецификации проекта ниже.
+            </p>
+          </div>
+
+          <!-- Slider 1: Estimated Size in centimeters -->
+          <div class="space-y-4">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span class="text-zinc-500 uppercase tracking-wider">Примерный размер:</span>
+              <span class="text-zinc-950 font-semibold"><span id="size-val">12</span> см</span>
+            </div>
+            <input type="range" id="size-slider" min="3" max="30" value="12" class="calc-range-slider" oninput="calculateTattooPrice()">
+            <div class="flex justify-between text-[10px] text-zinc-400 font-mono">
+              <span>3 см (миниатюра)</span>
+              <span>15 см</span>
+              <span>30 см (крупный проект)</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Detail Complexity density level -->
+          <div class="space-y-4">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span class="text-zinc-500 uppercase tracking-wider">Степень детализации:</span>
+              <span class="text-zinc-950 font-semibold" id="details-label">Средняя (линии + тени)</span>
+            </div>
+            <input type="range" id="details-slider" min="1" max="3" value="2" class="calc-range-slider" oninput="calculateTattooPrice()">
+            <div class="flex justify-between text-[10px] text-zinc-400 font-mono">
+              <span>Минимализм (Простые силуэты)</span>
+              <span>Средняя графика</span>
+              <span>Максимально детализированный</span>
+            </div>
+          </div>
+
+          <!-- Grids placement choosing -->
+          <div class="space-y-4">
+            <label class="text-xs font-mono text-zinc-500 uppercase tracking-wider block">Зона размещения на теле:</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button onclick="selectPlacement('wrist', 0)" class="placement-btn px-4 py-3 border border-black text-white bg-black text-xs font-mono transition-all duration-300">
+                Запястье / Кисть
+              </button>
+              <button onclick="selectPlacement('forearm', 1000)" class="placement-btn px-4 py-3 border border-zinc-200 text-zinc-600 hover:text-black hover:border-zinc-400 text-xs font-mono transition-all duration-300">
+                Предплечье
+              </button>
+              <button onclick="selectPlacement('ribs', 2500)" class="placement-btn px-4 py-3 border border-zinc-200 text-zinc-600 hover:text-black hover:border-zinc-400 text-xs font-mono transition-all duration-300">
+                Ребра / Грудь
+              </button>
+              <button onclick="selectPlacement('back', 1500)" class="placement-btn px-4 py-3 border border-zinc-200 text-zinc-600 hover:text-black hover:border-zinc-400 text-xs font-mono transition-all duration-300">
+                Спина / Бедро
+              </button>
+            </div>
+          </div>
+
+          <!-- Color options toggle design -->
+          <div class="space-y-4">
+            <label class="text-xs font-mono text-zinc-500 uppercase tracking-wider block">Цветовая гамма:</label>
+            <div class="flex gap-4">
+              <!-- Radio option 1 -->
+              <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="radio" name="color-param" value="mono" checked class="sr-only" onchange="calculateTattooPrice()">
+                <div class="radio-indicator w-4 h-4 rounded-full border border-black flex items-center justify-center p-0.5">
+                  <div class="w-2 h-2 bg-black rounded-full"></div>
+                </div>
+                <span class="text-xs font-mono text-zinc-700 group-hover:text-black transition">Классический черный (Black & Gray)</span>
+              </label>
+
+              <!-- Radio option 2 -->
+              <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="radio" name="color-param" value="accent" class="sr-only" onchange="calculateTattooPrice()">
+                <div class="radio-indicator w-4 h-4 rounded-full border border-zinc-300 flex items-center justify-center p-0.5">
+                  <div class="w-1.5 h-1.5 bg-transparent rounded-full"></div>
+                </div>
+                <span class="text-xs font-mono text-zinc-500 group-hover:text-black transition">Добавление красного/цветн            <div class="flex justify-between">
+              <span class="text-zinc-500">Особое размещение на теле</span>
+              <span class="text-zinc-800" id="receipt-placement">0 ₽</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Цветной пигмент</span>
+              <span class="text-zinc-800" id="receipt-color">Нет</span>
+            </div>
+            
+            <div class="border-t border-zinc-200 pt-4 flex justify-between items-baseline">
+              <span class="text-zinc-900 uppercase tracking-wider font-semibold">Итоговый расчет:</span>
+              <div class="text-right">
+                <span class="text-2xl font-display font-light text-zinc-950" id="total-price-display">12 000 ₽</span>
+                <p class="text-[9px] text-zinc-500 uppercase mt-1" id="time-prediction">~ 2.5 - 3 часа нанесения</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action buttons inside calculator -->
+          <div class="space-y-3">
+            <a href="#contacts" onclick="copyConfigToForm()" class="block w-full py-4 text-center bg-black text-white font-mono text-xs uppercase tracking-widest font-medium hover:bg-zinc-800 transition-luxury">
+              Забронировать эту цену
+            </a>
+            <p class="text-[9px] text-zinc-500 text-center leading-relaxed">
+              *Включает индивидуальную разработку эскиза, наложение трансфера, анестетик и фирменный заживляющий комплект. Никаких скрытых доплат.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Reviews Feedback Board Section -->
+  <section id="reviews" class="py-24 border-t border-zinc-200 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Top header with statistics meters -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16 items-center">
+        <div class="lg:col-span-5">
+          <p class="text-[10px] font-mono text-zinc-500 tracking-[0.2em] uppercase mb-3">Мнения гостей студии</p>
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-zinc-950">Будьте уверены<br>в безупречном выборе</h2>
+          <p class="text-zinc-600 text-xs mt-3 leading-relaxed max-w-sm">
+            Каждому гостю мы предлагаем высокий комфорт, премиальные пигменты и аккуратный профессиональный подход.
+          </p>
+        </div>
+
+        <!-- Rating overview block bars -->
+        <div class="lg:col-span-4 bg-zinc-50 border border-zinc-200 p-6 flex items-center space-x-6">
+          <div class="text-center">
+            <span class="text-4xl font-display font-light text-zinc-950">4.9</span>
+            <div class="flex text-yellow-500 gap-0.5 justify-center mt-1">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-500 text-yellow-500"></i>
+            </div>
+            <p class="text-[9px] font-mono text-zinc-500 uppercase mt-2">128 отзывов</p>
+          </div>
+
+          <div class="flex-1 space-y-1.5 text-[10px] font-mono text-zinc-500">
+            <!-- 5 star row -->
+            <div class="flex items-center justify-between">
+              <span>5 <i data-lucide="star" class="w-2.5 h-2.5 inline-block -mt-1 fill-zinc-400"></i></span>
+              <div class="w-full bg-zinc-200 h-1.5 mx-2 rounded-full overflow-hidden">
+                <div class="bg-black h-full" style="width: 92%"></div>
+              </div>
+              <span class="text-zinc-650">92%</span>
+            </div>
+            <!-- 4 star row -->
+            <div class="flex items-center justify-between">
+              <span>4 <i data-lucide="star" class="w-2.5 h-2.5 inline-block -mt-1 fill-zinc-400"></i></span>
+              <div class="w-full bg-zinc-200 h-1.5 mx-2 rounded-full overflow-hidden">
+                <div class="bg-black h-full" style="width: 6%"></div>
+              </div>
+              <span class="text-zinc-600">6%</span>
+            </div>
+            <!-- 3 star row -->
+            <div class="flex items-center justify-between">
+              <span>3 <i data-lucide="star" class="w-2.5 h-2.5 inline-block -mt-1 fill-zinc-400"></i></span>
+              <div class="w-full bg-zinc-200 h-1.5 mx-2 rounded-full overflow-hidden">
+                <div class="bg-black h-full" style="width: 2%"></div>
+              </div>
+              <span class="text-zinc-650">2%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Write dynamic review CTA triggers form modal drawer -->
+        <div class="lg:col-span-3 text-right">
+          <button onclick="toggleReviewDrawer(true)" class="border border-black bg-black text-white hover:bg-zinc-850 hover:text-white transition-luxury px-6 py-3.5 text-xs font-mono uppercase tracking-widest font-medium w-full lg:w-auto">
+            Оставить свой отзыв
+          </button>
+        </div>
+      </div>
+
+      <!-- Feed reviews comment cards -->
+      <div id="reviews-feed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Built-in review A -->
+        <div class="border border-zinc-200 bg-zinc-50/50 p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h4 class="text-xs font-mono uppercase text-zinc-800">Мария Аралова</h4>
+              <p class="text-[9px] text-zinc-500 font-mono mt-0.5">Вчера • Ботаника</p>
+            </div>
+            <div class="flex text-yellow-500 gap-0.5">
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed font-sans">
+            «Просто невероятная тонкость линий! Лера разработала эскиз с веточками шиповника прямо перед сеансом. Идеально легла форма по плечу. Период заживления прошел за неделю с наклеенной пленкой!»
+          </p>
+        </div>
+
+        <!-- Built-in review B -->
+        <div class="border border-zinc-200 bg-zinc-50/50 p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h4 class="text-xs font-mono uppercase text-zinc-800">Евгений</h4>
+              <p class="text-[9px] text-zinc-500 font-mono mt-0.5">3 дня назад • Микрореализм</p>
+            </div>
+            <div class="flex text-yellow-500 gap-0.5">
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed font-sans">
+            «Сделал небольшую микрореалистичную розу ветров на запястье. Сделано безумно аккуратно, контур ровный как струна. Стерильность в студии потрясающая — все вскрывали при мне. Рекомендую!»
+          </p>
+        </div>
+
+        <!-- Built-in review C -->
+        <div class="border border-zinc-200 bg-zinc-50/50 p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h4 class="text-xs font-mono uppercase text-zinc-800">Анастасия П.</h4>
+              <p class="text-[9px] text-zinc-500 font-mono mt-0.5">Неделю назад • Геометрия</p>
+            </div>
+            <div class="flex text-yellow-500 gap-0.5">
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 text-zinc-200"></i>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed font-sans">
+            «Делали графическую лису с созвездиями на ребрах. Очень нежная работа, хоть место и болезненное, Лера регулярно наносила успокаивающий состав, благодаря которому я вытерпела сеанс легко!»
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>�аивающий состав, благодаря которому я вытерпела сеанс легко!»
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>/i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            «Сделал небольшую микрореалистичную розу ветров на запястье. Сделано безумно аккуратно, контур ровный как струна. Стерильность в студии потрясающая — все вскрывали при мне. Рекомендую!»
+          </p>
+        </div>
+
+        <!-- Built-in review C -->
+        <div class="border border-zinc-900 bg-zinc-950/20 p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h4 class="text-xs font-mono uppercase text-zinc-300">Анастасия П.</h4>
+              <p class="text-[9px] text-zinc-600 font-mono mt-0.5">Неделю назад • Геометрия</p>
+            </div>
+            <div class="flex text-yellow-500 gap-0.5">
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500"></i>
+              <i data-lucide="star" class="w-3 h-3 text-zinc-800"></i>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            «Делали графическую лису с созвездиями на ребрах. Очень нежная работа, хоть место и болезненное, Лера регулярно наносила успокаивающий состав, благодаря которому я вытерпела сеанс легко!»
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Care Instructions timeline indicator -->
+  <section id="care" class="py-24 border-t border-zinc-900 bg-zinc-950/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <p class="text-[10px] font-mono text-zinc-500 tracking-[0.2em] uppercase mb-3">Сохраняя первозданную красоту</p>
+        <h2 class="text-3xl sm:text-4xl font-display font-light tracking-tight">Гайд по уходу за шедевром</h2>
+        <p class="text-zinc-400 text-xs mt-3 leading-relaxed">
+          Профессиональные рекомендации для правильного заживления тонких графических линий без выпадения пигмента.
+        </p>
+      </div>
+
+      <!-- Stepper vertical roadmap panels -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+        
+        <!-- Step 1 -->
+        <div class="relative border border-zinc-900 bg-black p-6 space-y-4">
+          <div class="w-8 h-8 rounded-full border border-zinc-800 flex items-center justify-center font-mono text-xs font-semibold text-zinc-400">
+            01
+          </div>
+          <h4 class="text-sm font-mono uppercase tracking-wider font-medium text-white">Первые 4 часа</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Не снимайте защитную пленку Супрасорб/компресс, наложенный мастером. Не допускайте механического трения одеждой и контакта с домашними питомцами.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative border border-zinc-900 bg-black p-6 space-y-4">
+          <div class="w-8 h-8 rounded-full border border-zinc-800 flex items-center justify-center font-mono text-xs font-semibold text-zinc-400">
+            02
+          </div>
+          <h4 class="text-sm font-mono uppercase tracking-wider font-medium text-white">Дни 1 - 3</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Аккуратно промойте теплой водой с жидким мылом без отдушек. Промокните бумажным полотенцем (без трения). Наносите тонкий слой специализированной мази.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative border border-zinc-900 bg-black p-6 space-y-4">
+          <div class="w-8 h-8 rounded-full border border-zinc-800 flex items-center justify-center font-mono text-xs font-semibold text-zinc-400">
+            03
+          </div>
+          <h4 class="text-sm font-mono uppercase tracking-wider font-medium text-white">Дни 4 - 7</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Татуировка может начать слегка шелушиться и чесаться — это норма. Растирать, чесать или сдирать корочки КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО, можно повредить тонкие линии.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative border border-zinc-900 bg-black p-6 space-y-4">
+          <div class="w-8 h-8 rounded-full border border-zinc-800 flex items-center justify-center font-mono text-xs font-semibold text-zinc-400">
+            04
+          </div>
+          <h4 class="text-sm font-mono uppercase tracking-wider font-medium text-white">Уход после</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            В течение первого месяца избегайте бани, сауны, горячих ванн и открытых водоемов. Обязательно используйте солнцезащитный крем SPF 50 при выходе под солнце.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Accordion FAQ Section -->
+  <section id="faq" class="py-24 border-t border-zinc-900">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-[10px] font-mono text-zinc-500 tracking-[0.2em] uppercase mb-3">Полноценная прозрачность</p>
+        <h2 class="text-3xl font-display font-light tracking-tight">Часто задаваемые вопросы</h2>
+      </div>
+
+      <!-- FAQ Container -->
+      <div class="space-y-4">
+        <!-- Item 1 -->
+        <div class="faq-item border border-zinc-900 bg-zinc-950/20 overflow-hidden transition-all duration-300">
+          <button onclick="toggleFAQ(0)" class="faq-btn w-full px-6 py-5 flex justify-between items-center text-left text-xs sm:text-sm font-mono uppercase tracking-wider hover:bg-zinc-950/40 transition">
+            <span>Больно ли делать татуировку на ребрах или запястье?</span>
+            <i data-lucide="plus" class="faq-icon w-4 h-4 text-zinc-400 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 transition-all duration-500 ease-out overflow-hidden">
+            <div class="px-6 pb-6 text-xs text-zinc-400 leading-relaxed">
+              Уровень боли зависит от индивидуальных особенностей человека. Ребра и ключицы традиционно считаются более чувствительными зонами из-за тонкой жировой прослойки. В работе мы всегда можем использовать бесконтактные современные средства охлаждения и анестетики для минимизации ощущений.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item border border-zinc-900 bg-zinc-950/20 overflow-hidden transition-all duration-300">
+          <button onclick="toggleFAQ(1)" class="faq-btn w-full px-6 py-5 flex justify-between items-center text-left text-xs sm:text-sm font-mono uppercase tracking-wider hover:bg-zinc-950/40 transition">
+            <span>Как долго держится тонкая линия (Fine line) татуировки?</span>
+            <i data-lucide="plus" class="faq-icon w-4 h-4 text-zinc-400 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 transition-all duration-500 ease-out overflow-hidden">
+            <div class="px-6 pb-6 text-xs text-zinc-400 leading-relaxed">
+              Тонкие линии отлично носятся долгие годы, если пигмент внесен специалистом на правильную глубину (не слишком поверхностно и без заглублений). Важнейшее влияние оказывает правильный уход в первую неделю заживления и надежная защита рисунка от прямого выгорания под ультрафиолетом.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item border border-zinc-900 bg-zinc-950/20 overflow-hidden transition-all duration-300">
+          <button onclick="toggleFAQ(2)" class="faq-btn w-full px-6 py-5 flex justify-between items-center text-left text-xs sm:text-sm font-mono uppercase tracking-wider hover:bg-zinc-950/40 transition">
+            <span>Входят ли эскизы в общую стоимость сеанса?</span>
+            <i data-lucide="plus" class="faq-icon w-4 h-4 text-zinc-400 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 transition-all duration-500 ease-out overflow-hidden">
+            <div class="px-6 pb-6 text-xs text-zinc-400 leading-relaxed">
+              Да, разработка индивидуального художественного концепта по вашим пожеланиям и референсам уже полноценно включена в расчетную цену. Мы правим эскиз, пока вы не будете полностью довольны результатом, а также переносим трафарет на тело для выбора наилучшего ракурса.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="faq-item border border-zinc-900 bg-zinc-950/20 overflow-hidden transition-all duration-300">
+          <button onclick="toggleFAQ(3)" class="faq-btn w-full px-6 py-5 flex justify-between items-center text-left text-xs sm:text-sm font-mono uppercase tracking-wider hover:bg-zinc-950/40 transition">
+            <span>Как происходит стерилизация рабочих инструментов?</span>
+            <i data-lucide="plus" class="faq-icon w-4 h-4 text-zinc-400 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 transition-all duration-500 ease-out overflow-hidden">
+            <div class="px-6 pb-6 text-xs text-zinc-400 leading-relaxed">
+              Безопасность — наш первый приоритет. Все иглы и картриджи стерильны и распаковываются строго в присутствии гостя перед работой. Держатели проходят медицинскую 3-этапную обработку: химический дезраствор, ультразвуковая чистка и автоклав. Все сопутствующие расходные материалы одноразовые.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Contact Booking Form Section -->
+  <section id="contacts" class="py-24 border-t border-zinc-900 bg-zinc-950/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left Side: Contact Information channels -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <p class="text-[10px] font-mono text-zinc-500 tracking-[0.2em] uppercase mb-3">Обратная связь</p>
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-zinc-950">Создадим искусство вместе</h2>
+            <p class="text-zinc-400 text-xs mt-3 leading-relaxed max-w-sm">
+              Напишите ваши пожелания, и мы свяжемся с вами в течение часа для бронирования времени и детального обсуждения.
+            </p>
+          </div>
+
+          <div class="space-y-6 text-xs font-mono">
+            <div class="flex items-center space-x-4 border-b border-zinc-900 pb-4">
+              <div class="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-4 h-4 text-zinc-400"></i>
+              </div>
+              <div>
+                <p class="text-zinc-500">Студия в Санкт-Петербурге</p>
+                <p class="text-zinc-200 mt-0.5">Лиговский пр., 50 (ст. м. Пл. Восстания)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-4 border-b border-zinc-900 pb-4">
+              <div class="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center">
+                <i data-lucide="calendar" class="w-4 h-4 text-zinc-400"></i>
+              </div>
+              <div>
+                <p class="text-zinc-500">График работы сеансов</p>
+                <p class="text-zinc-200 mt-0.5">Ежедневно • с 11:00 до 21:00</p>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-4 border-b border-zinc-900 pb-4">
+              <div class="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center">
+                <i data-lucide="send" class="w-4 h-4 text-zinc-400"></i>
+              </div>
+              <div>
+                <p class="text-zinc-500">Социальные сети</p>
+                <p class="text-zinc-200 mt-0.5 hover:text-white transition cursor-pointer">Telegram: @leralera_ink • Instagram</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative clock display -->
+          <div class="p-4 bg-zinc-950 border border-zinc-900/60 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+              <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+              <span class="text-[10px] font-mono tracking-wider text-zinc-400 uppercase">Локальное время в студии:</span>
+            </div>
+            <span class="text-xs font-mono font-bold text-zinc-200" id="clock-display">12:00</span>
+          </div>
+        </div>
+
+        <!-- Right Side: Booking Form -->
+        <div class="lg:col-span-7 bg-black border border-zinc-900 p-8 sm:p-12">
+          <form id="booking-form" onsubmit="submitBookingForm(event)" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block">Ваше имя *</label>
+                <input type="text" required id="form-name" class="w-full bg-zinc-950 border border-zinc-900 focus:border-zinc-500 text-xs px-4 py-3.5 outline-none rounded-none text-white font-mono placeholder-zinc-700" placeholder="Александра">
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block">Телефон или Telegram *</label>
+                <input type="text" required id="form-contact" class="w-full bg-zinc-950 border border-zinc-900 focus:border-zinc-500 text-xs px-4 py-3.5 outline-none rounded-none text-white font-mono placeholder-zinc-700" placeholder="+7 (999) 000-00-00 или @username">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block">Желаемый стиль</label>
+                <select id="form-style" class="w-full bg-zinc-950 border border-zinc-900 focus:border-zinc-500 text-xs px-4 py-3.5 outline-none rounded-none text-zinc-400 font-mono">
+                  <option value="botany">Ботаника / Растения</option>
+                  <option value="geometry">Геометрия / Космос</option>
+                  <option value="micro">Микрореализм</option>
+                  <option value="graphics">Гравюрная графика</option>
+                </select>
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block">Размер татуировки (в см)</label>
+                <input type="text" id="form-size" class="w-full bg-zinc-950 border border-zinc-900 focus:border-zinc-500 text-xs px-4 py-3.5 outline-none rounded-none text-white font-mono placeholder-zinc-700" placeholder="Например: 12 см">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block">Описание идеи и расположения</label>
+              <textarea id="form-idea" rows="4" class="w-full bg-zinc-950 border border-zinc-900 focus:border-zinc-500 text-xs px-4 py-3.5 outline-none rounded-none text-white font-mono placeholder-zinc-700" placeholder="Расскажите, какую татуировку хотите, в каком месте и есть ли пожелания по деталям..."></textarea>
+            </div>
+
+            <!-- Drag and drop placeholder file upload -->
+            <div class="border border-dashed border-zinc-900 hover:border-zinc-600 transition p-6 text-center cursor-pointer relative" id="drag-drop-area">
+              <input type="file" id="form-file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="handleFileSelected(event)">
+              <div class="space-y-2">
+                <i data-lucide="upload-cloud" class="w-6 h-6 text-zinc-500 mx-auto"></i>
+                <p class="text-xs text-zinc-400 font-mono" id="upload-status">Прикрепить примеры или референсы (JPG, PNG)</p>
+                <p class="text-[9px] text-zinc-600 font-mono">Перетащите сюда файл или кликните для выбора</p>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-white text-black py-4 text-xs font-mono tracking-widest uppercase font-medium hover:bg-zinc-200 transition-luxury">
+              Отправить заявку мастера
+            </button>
+          </form>
+
+          <!-- Form submission success popup -->
+          <div id="success-screen" class="hidden text-center py-10 space-y-6">
+            <div class="w-16 h-16 bg-zinc-900 text-white rounded-full flex items-center justify-center mx-auto border border-zinc-800">
+              <i data-lucide="check" class="w-8 h-8"></i>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-display uppercase tracking-widest font-light">Заявка успешно отправлена!</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
+                Лера ознакомится с вашей идеей и свяжется со сформированным предложением в ближайшее время. Конфигурация брони сохранена!
+              </p>
+            </div>
+            <button onclick="resetBookingForm()" class="border border-zinc-800 hover:border-zinc-600 text-[10px] font-mono tracking-wider uppercase text-zinc-500 hover:text-white px-5 py-2 transition">
+              Вернуться назад
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Write Custom Review Drawer Panel Overlay -->
+  <div id="review-drawer-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity duration-300">
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-black border-l border-zinc-900 p-8 flex flex-col justify-between transform translate-x-full transition-transform duration-500" id="review-drawer">
+      
+      <!-- Drawer close control header -->
+      <div>
+        <div class="flex items-center justify-between border-b border-zinc-900 pb-4 mb-6">
+          <h3 class="text-sm font-mono uppercase tracking-widest text-zinc-200">Ваш отзыв о сеансе</h3>
+          <button onclick="toggleReviewDrawer(false)" class="text-zinc-500 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="review-form" onsubmit="submitReview(event)" class="space-y-6">
+          <!-- Star selectors input -->
+          <div class="space-y-2">
+            <label class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">Ваша оценка *</label>
+            <div class="flex gap-2 text-zinc-600 text-2xl" id="review-stars-container">
+              <button type="button" onclick="setReviewRating(1)" class="review-star"><i data-lucide="star" class="w-6 h-6 hover:text-yellow-500 transition"></i></button>
+              <button type="button" onclick="setReviewRating(2)" class="review-star"><i data-lucide="star" class="w-6 h-6 hover:text-yellow-500 transition"></i></button>
+              <button type="button" onclick="setReviewRating(3)" class="review-star"><i data-lucide="star" class="w-6 h-6 hover:text-yellow-500 transition"></i></button>
+              <button type="button" onclick="setReviewRating(4)" class="review-star"><i data-lucide="star" class="w-6 h-6 hover:text-yellow-500 transition"></i></button>
+              <button type="button" onclick="setReviewRating(5)" class="review-star"><i data-lucide="star" class="w-6 h-6 hover:text-yellow-500 transition"></i></button>
+            </div>
+            <input type="hidden" id="review-rating" value="5">
+          </div>
+
+          <!-- Name input -->
+          <div class="space-y-2">
+            <label class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">Ваше имя *</label>
+            <input type="text" required id="review-author" class="w-full bg-zinc-950 border border-zinc-900 focus:border-zinc-500 text-xs px-4 py-3 outline-none text-white font-mono placeholder-zinc-800" placeholder="Яна Соколова">
+          </div>
+
+          <!-- Style categories selection -->
+          <div class="space-y-2">
+            <label class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">Какую работу делали</label>
+            <input type="text" id="review-category" class="w-full bg-zinc-950 border border-zinc-900 focus:border-zinc-500 text-xs px-4 py-3 outline-none text-white font-mono placeholder-zinc-800" placeholder="Ботаника, Тонкие линии">
+          </div>
+
+          <!-- Description body content -->
+          <div class="space-y-2">
+            <label class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">Текст отзыва *</label>
+            <textarea required id="review-text" rows="4" class="w-full bg-zinc-950 border border-zinc-900 focus:border-zinc-500 text-xs px-4 py-3 outline-none text-white font-mono placeholder-zinc-800" placeholder="Поделитесь своими впечатлениями о сеансе, уровне боли и отношении..."></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-white text-black py-3.5 text-xs font-mono tracking-widest uppercase font-medium hover:bg-zinc-200 transition-luxury">
+            Опубликовать
+          </button>
+        </form>
+      </div>
+
+      <!-- Footer indicator privacy statement inside drawer -->
+      <p class="text-[9px] text-zinc-600 font-mono leading-relaxed mt-4">
+        * Отзыв мгновенно будет опубликован во внутренней секции и сохранен локально в хранилище вашего браузера.
+      </p>
+    </div>
+  </div>
+
+  <!-- Interactive Lightbox Image detail overlay modal screen -->
+  <div id="lightbox-overlay" class="fixed inset-0 bg-black/90 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-6">
+    <div class="absolute inset-0" onclick="closeLightbox()"></div>
+    
+    <div class="relative bg-zinc-950 border border-zinc-900 max-w-4xl w-full grid grid-cols-1 md:grid-cols-12 overflow-hidden shadow-2xl z-10">
+      
+      <!-- Close overlay -->
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 text-zinc-400 hover:text-white z-20 bg-black/50 p-2 border border-zinc-800 rounded-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Portfolios big image display -->
+      <div class="md:col-span-8 relative aspect-square bg-black flex items-center justify-center">
+        <!-- Prev slide button -->
+        <button onclick="slideLightbox(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white bg-black/60 p-2 border border-zinc-900 hover:border-zinc-700">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <!-- Next slide button -->
+        <button onclick="slideLightbox(1)" class="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white bg-black/60 p-2 border border-zinc-900 hover:border-zinc-700">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <img id="lightbox-img" class="w-full h-full object-cover grayscale" src="" alt="Active portfolio piece" referrerpolicy="no-referrer">
+      </div>
+
+      <!-- Info details checklist -->
+      <div class="md:col-span-4 p-8 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <span class="text-[10px] bg-zinc-900 border border-zinc-800 text-zinc-400 uppercase tracking-widest font-mono px-2 py-1" id="lightbox-tag">Botanical</span>
+          <h3 class="text-lg font-display uppercase tracking-wider font-light mt-2" id="lightbox-title">Ботанический пион</h3>
+          
+          <div class="border-t border-zinc-900 pt-4 space-y-3 font-mono text-[11px]">
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Продолжительность:</span>
+              <span class="text-zinc-300" id="lightbox-duration">3.5 часа</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Размер эскиза:</span>
+              <span class="text-zinc-300" id="lightbox-size">14 см x 9 см</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Место:</span>
+              <span class="text-zinc-300" id="lightbox-place">Предплечье</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Пигмент:</span>
+              <span class="text-zinc-300">Dynamic Black (США)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-[11px] text-zinc-400 leading-relaxed font-sans" id="lightbox-story">
+            Нежная графическая работа с глубокими черными контурами и воздушной теневой растушевкой для передачи объема лепестков.
+          </p>
+          <a href="#contacts" onclick="closeLightbox()" class="block text-center w-full bg-white text-black text-xs font-mono py-3 uppercase tracking-widest font-medium hover:bg-zinc-200 transition">
+            Хочу похожую
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Humble footer credit banner -->
+  <footer class="py-12 border-t border-zinc-900 bg-black text-zinc-600">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+      <p class="text-xs uppercase tracking-widest font-display text-zinc-400">leralera fine line art studio</p>
+      <p class="text-[9px] font-mono leading-relaxed max-w-sm mx-auto">
+        Все права защищены © 2026. Личный кабинет татуировщика. Стерильно, стильно, утонченно.
+      </p>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC LOGIC JAVASCRIPT APPENGINE -->
+  <script>
+    // 0. Static Data references matching layout variables completely
+    const PORTFOLIO_DATA = [
+      {
+        title: "Ботанический пион",
+        tag: "Ботаника",
+        category: "botany",
+        img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=600",
+        duration: "3.5 часа",
+        size: "14 x 9 см",
+        place: "Предплечье",
+        story: "Мягкая теневая растушевка с тончайшими воздушными линиями у лепестков пиона."
+      },
+      {
+        title: "Космическая абстракция",
+        tag: "Геометрия",
+        category: "geometry",
+        img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=600",
+        duration: "2 часа",
+        size: "12 x 12 см",
+        place: "Лопатка",
+        story: "Тонкие пересечения математических сфер, планетные фазы и точки наложения теней."
+      },
+      {
+        title: "Микрореалистичное крыло",
+        tag: "Микрореализм",
+        category: "micro",
+        img: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&q=80&w=600",
+        duration: "3 часа",
+        size: "8 x 5 см",
+        place: "Запястье",
+        story: "Максимальное количество микродеталей на каждый квадратный миллиметр перьев."
+      },
+      {
+        title: "Гравюрный Змей",
+        tag: "Графика",
+        category: "graphics",
+        img: "https://images.unsplash.com/photo-1560707303-4e980c87f846?auto=format&fit=crop&q=80&w=600",
+        duration: "4.5 часа",
+        size: "15 x 7 см",
+        place: "Ребра",
+        story: "Мифический прорисованный змей в средневековом стиле гравюрной резки."
+      },
+      {
+        title: "Ветка папоротника",
+        tag: "Ботаника",
+        category: "botany",
+        img: "https://images.unsplash.com/photo-1512413313929-a410b2a1e6a0?auto=format&fit=crop&q=80&w=600",
+        duration: "2 часа",
+        size: "10 x 4 см",
+        place: "Ключица",
+        story: "Парящая ветвь, повторяющая изгиб женской ключицы. Воздушное деликатное контурирование."
+      },
+      {
+        title: "Лунные фазы",
+        tag: "Графика",
+        category: "graphics",
+        img: "https://images.unsplash.com/photo-1536329583941-14287ec6fc4e?auto=format&fit=crop&q=80&w=600",
+        duration: "4 часа",
+        size: "22 x 6 см",
+        place: "Позвоночник",
+        story: "Вертикальная композиция вдоль оси позвоночника с космическими деталями."
+      },
+      {
+        title: "Старинный Компас",
+        tag: "Микрореализм",
+        category: "micro",
+        img: "https://images.unsplash.com/photo-1504198266287-1659872e6590?auto=format&fit=crop&q=80&w=600",
+        duration: "2.5 часа",
+        size: "6 x 6 см",
+        place: "Икра",
+        story: "Декоративный компас с винтажными цифрами и стрелками."
+      },
+      {
+        title: "Кристаллический Куб",
+        tag: "Геометрия",
+        category: "geometry",
+        img: "https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?auto=format&fit=crop&q=80&w=600",
+        duration: "2.5 часа",
+        size: "11 x 8 см",
+        place: "Бедро",
+        story: "Игра света с геометрическими преломлениями внутри кристаллического кварца."
+      }
+    ];
+
+    let currentLightboxIdx = 0;
+    let selectedPlacementFee = 0;
+    let selectedPlacementName = "Запястье / Кисть";
+
+    // 1. Initial configuration bootstrap loader
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initialize Lucide Icons vectors
+      lucide.createIcons();
+      
+      // Update real-time digital clock in target elements
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Setup initial calculator recalculations
+      calculateTattooPrice();
+
+      // Setup mobile menu sidebar responsiveness
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const closeDrawerBtn = document.getElementById("close-drawer-btn");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileDrawer.classList.remove("translate-x-full");
+      });
+      closeDrawerBtn.addEventListener("click", () => {
+        mobileDrawer.classList.add("translate-x-full");
+      });
+
+      // Close mobile drawer when clicking links
+      const links = document.querySelectorAll(".mobile-nav-link");
+      links.forEach(l => {
+        l.addEventListener("click", () => {
+          mobileDrawer.classList.add("translate-x-full");
+        });
+      });
+
+      // Load custom reviews from localStorage
+      loadSavedReviews();
+    });
+
+    // 2. Real-time time display mechanism
+    function updateClock() {
+      const clockElement = document.getElementById("clock-display");
+      if (clockElement) {
+        const now = new Date();
+        const hrs = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        clockElement.textContent = `${hrs}:${mins}`;
+      }
+    }
+
+    // 3. Category Filter layout selection
+    function filterPortfolio(category) {
+      const cards = document.querySelectorAll(".portfolio-card");
+      const tabs = document.querySelectorAll(".portfolio-tab");
+
+      // Update active tabs styles
+      tabs.forEach(tab => {
+        const tabText = tab.textContent.toLowerCase();
+        let isMatch = false;
+        if (category === 'all' && tabText.includes('все')) isMatch = true;
+        if (category === 'botany' && tabText.includes('ботаника')) isMatch = true;
+        if (category === 'geometry' && tabText.includes('геометрия')) isMatch = true;
+        if (category === 'micro' && tabText.includes('микрореализм')) isMatch = true;
+        if (category === 'graphics' && tabText.includes('графика')) isMatch = true;
+
+        if (isMatch) {
+          tab.className = "portfolio-tab px-4 py-2 border border-white bg-white text-black tracking-wider transition-all duration-300";
+        } else {
+          tab.className = "portfolio-tab px-4 py-2 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-500 tracking-wider transition-all duration-300";
+        }
+      });
+
+      // Filter cards with graceful fade animations
+      cards.forEach(card => {
+        const cardCat = card.getAttribute("data-category");
+        if (category === 'all' || cardCat === category) {
+          card.style.display = 'block';
+          card.classList.add("animate-fade-in");
+        } else {
+          card.style.display = 'none';
+          card.classList.remove("animate-fade-in");
+        }
+      });
+    }
+
+    // 4. Booking file selection indicator
+    function handleFileSelected(event) {
+      const input = event.target;
+      const statusText = document.getElementById("upload-status");
+      if (input.files && input.files[0]) {
+        statusText.textContent = `Выбран файл: ${input.files[0].name} (${Math.round(input.files[0].size / 1024)} KB)`;
+        statusText.classList.add("text-white");
+      }
+    }
+
+    // 5. Accordion FAQs mechanics
+    function toggleFAQ(idx) {
+      const items = document.querySelectorAll(".faq-item");
+      items.forEach((item, curIdx) => {
+        const content = item.querySelector(".faq-content");
+        const icon = item.querySelector(".faq-icon");
+        
+        if (curIdx === idx) {
+          const isOpen = content.style.maxHeight !== "" && content.style.maxHeight !== "0px";
+          if (isOpen) {
+            content.style.maxHeight = "0px";
+            icon.style.transform = "rotate(0deg)";
+            item.classList.remove("border-zinc-400");
+          } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+            icon.style.transform = "rotate(45deg)";
+            item.classList.add("border-zinc-400");
+          }
+        } else {
+          content.style.maxHeight = "0px";
+          icon.style.transform = "rotate(0deg)";
+          item.classList.remove("border-zinc-400");
+        }
+      });
+    }
+
+    // 6. Interactive Lightbox detail selectors
+    function openLightbox(idx) {
+      currentLightboxIdx = idx;
+      const data = PORTFOLIO_DATA[idx];
+      const overlay = document.getElementById("lightbox-overlay");
+      
+      document.getElementById("lightbox-img").src = data.img;
+      document.getElementById("lightbox-title").textContent = data.title;
+      document.getElementById("lightbox-tag").textContent = data.tag;
+      document.getElementById("lightbox-duration").textContent = data.duration;
+      document.getElementById("lightbox-size").textContent = data.size;
+      document.getElementById("lightbox-place").textContent = data.place;
+      document.getElementById("lightbox-story").textContent = data.story;
+
+      overlay.classList.remove("hidden");
+      setTimeout(() => {
+        overlay.classList.add("opacity-100");
+      }, 50);
+    }
+
+    function closeLightbox() {
+      const overlay = document.getElementById("lightbox-overlay");
+      overlay.classList.remove("opacity-100");
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+      }, 300);
+    }
+
+    function slideLightbox(direction) {
+      let nextIdx = currentLightboxIdx + direction;
+      if (nextIdx < 0) nextIdx = PORTFOLIO_DATA.length - 1;
+      if (nextIdx >= PORTFOLIO_DATA.length) nextIdx = 0;
+      openLightbox(nextIdx);
+    }
+
+    // 7. Dynamic pricing formula engine
+    function calculateTattooPrice() {
+      const size = parseInt(document.getElementById("size-slider").value);
+      const complexity = parseInt(document.getElementById("details-slider").value);
+      
+      const isAccent = document.querySelector('input[name="color-param"]:checked').value === 'accent';
+
+      // Updates dynamic display indicators
+      document.getElementById("size-val").textContent = size;
+      
+      // Update complexity label text
+      const labels = ["Простые силуэты (Тонкие контуры)", "Средняя (Линии + Штриховка)", "Максимальная микродетализация"];
+      document.getElementById("details-label").textContent = labels[complexity - 1];
+
+      // Calculations:
+      const baseFee = 4000;
+      const sizeFee = size * 500;
+      
+      let complexityMultiplier = 1.0;
+      if (complexity === 2) complexityMultiplier = 1.2;
+      if (complexity === 3) complexityMultiplier = 1.5;
+
+      let subtotal = (baseFee + sizeFee) * complexityMultiplier;
+      subtotal += selectedPlacementFee;
+
+      if (isAccent) {
+        subtotal *= 1.15; // 15% color color surcharge
+      }
+
+      const rawPrice = Math.round(subtotal / 500) * 500; // Round to nearest 500
+      
+      // Update Dynamic Receipt Details
+      document.getElementById("receipt-size").textContent = size;
+      document.getElementById("receipt-size-fee").textContent = `${sizeFee.toLocaleString('ru-RU')} ₽`;
+      document.getElementById("receipt-complexity").textContent = `x${complexityMultiplier}`;
+      document.getElementById("receipt-placement").textContent = `${selectedPlacementFee.toLocaleString('ru-RU')} ₽`;
+      document.getElementById("receipt-color").textContent = isAccent ? "+15%" : "Нет";
+
+      document.getElementById("total-price-display").textContent = `${rawPrice.toLocaleString('ru-RU')} ₽`;
+      
+      // Update time estimation
+      let hours = Math.round((size * 0.15 + complexity * 0.8) * 10) / 10;
+      if (hours < 1) hours = 1;
+      document.getElementById("time-prediction").textContent = `~ ${hours} - ${Math.round(hours + 1.5)} ч. работы`;
+    }
+
+    function selectPlacement(type, feeValue) {
+      selectedPlacementFee = feeValue;
+      
+      const btns = document.querySelectorAll(".placement-btn");
+      btns.forEach((btn, idx) => {
+        if (btn.getAttribute("onclick").includes(type)) {
+          btn.className = "placement-btn px-4 py-3 border border-white text-white bg-white/5 text-xs font-mono transition-all duration-300";
+          selectedPlacementName = btn.textContent.trim();
+        } else {
+          btn.className = "placement-btn px-4 py-3 border border-zinc-900 text-zinc-400 hover:border-zinc-700 text-xs font-mono transition-all duration-300";
+        }
+      });
+
+      calculateTattooPrice();
+    }
+
+    // 8. Auto configuration synchronizer to Contact page
+    function copyConfigToForm() {
+      const size = document.getElementById("size-slider").value;
+      const themeVal = document.querySelector('input[name="color-param"]:checked').value;
+      const selectedStyle = document.getElementById("form-style");
+
+      let categoryKey = "botany";
+      if (currentLightboxIdx === 1 || currentLightboxIdx === 7) categoryKey = "geometry";
+      if (currentLightboxIdx === 2 || currentLightboxIdx === 6) categoryKey = "micro";
+      if (currentLightboxIdx === 3 || currentLightboxIdx === 5) categoryKey = "graphics";
+      
+      selectedStyle.value = categoryKey;
+      document.getElementById("form-size").value = `${size} см, (${selectedPlacementName})`;
+      
+      const commentInput = document.getElementById("form-idea");
+      commentInput.value = `Расчитал стоимость на калькуляторе. Примерный размер: ${size} см. Выбран Ракурс: ${selectedPlacementName}. Цветовая гамма: ${themeVal === 'accent' ? 'С акцентом' : 'Черно-белая'}.`;
+    }
+
+    // 9. Booking Form Dispatch mechanism
+    function submitBookingForm(event) {
+      event.preventDefault();
+
+      const bookingData = {
+        name: document.getElementById("form-name").value,
+        contact: document.getElementById("form-contact").value,
+        style: document.getElementById("form-style").value,
+        size: document.getElementById("form-size").value,
+        idea: document.getElementById("form-idea").value,
+        createdAt: new Date().toISOString()
+      };
+
+      // Store booking record to examine easily
+      localStorage.setItem("latest_booking", JSON.stringify(bookingData));
+
+      // Switch views instantly with transition classes
+      const form = document.getElementById("booking-form");
+      const success = document.getElementById("success-screen");
+      
+      form.classList.add("hidden");
+      success.classList.remove("hidden");
+      success.classList.add("animate-fade-in");
+    }
+
+    function resetBookingForm() {
+      document.getElementById("booking-form").reset();
+      const form = document.getElementById("booking-form");
+      const success = document.getElementById("success-screen");
+      
+      success.classList.add("hidden");
+      form.classList.remove("hidden");
+    }
+
+    // 10. Sliding reviews feedback drawer mechanics
+    function toggleReviewDrawer(isOpen) {
+      const overlay = document.getElementById("review-drawer-overlay");
+      const drawer = document.getElementById("review-drawer");
+
+      if (isOpen) {
+        overlay.classList.remove("hidden");
+        setTimeout(() => {
+          overlay.classList.add("opacity-100");
+          drawer.classList.remove("translate-x-full");
+        }, 50);
+      } else {
+        drawer.classList.add("translate-x-full");
+        overlay.classList.remove("opacity-100");
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+        }, 300);
+      }
+    }
+
+    let reviewSelectedRating = 5;
+
+    function setReviewRating(rating) {
+      reviewSelectedRating = rating;
+      document.getElementById("review-rating").value = rating;
+
+      const starsBtns = document.querySelectorAll(".review-star i");
+      starsBtns.forEach((star, idx) => {
+        if (idx < rating) {
+          star.classList.add("fill-yellow-500", "text-yellow-500");
+          star.classList.remove("text-zinc-600");
+        } else {
+          star.classList.remove("fill-yellow-500", "text-yellow-500");
+          star.classList.add("text-zinc-600");
+        }
+      });
+    }
+
+    function submitReview(event) {
+      event.preventDefault();
+
+      const newReview = {
+        author: document.getElementById("review-author").value,
+        category: document.getElementById("review-category").value || "Тонкие линии",
+        rating: reviewSelectedRating,
+        text: document.getElementById("review-text").value,
+        date: "Только что"
+      };
+
+      // Persist reviews locally
+      const saved = JSON.parse(localStorage.getItem("custom_reviews") || "[]");
+      saved.unshift(newReview);
+      localStorage.setItem("custom_reviews", JSON.stringify(saved));
+
+      // Reset and close drawer
+      document.getElementById("review-form").reset();
+      setReviewRating(5);
+      toggleReviewDrawer(false);
+
+      // Instantly inject new reviews into view
+      loadSavedReviews();
+    }
+
+    function loadSavedReviews() {
+      const parent = document.getElementById("reviews-feed");
+      const saved = JSON.parse(localStorage.getItem("custom_reviews") || "[]");
+      
+      // Clean up previous dynamically rendered components
+      const dynamicElements = document.querySelectorAll(".dynamic-review");
+      dynamicElements.forEach(el => el.remove());
+
+      saved.forEach(review => {
+        const div = document.createElement("div");
+        div.className = "dynamic-review border border-zinc-800 bg-zinc-950/40 p-6 space-y-4 animate-fade-in";
+        
+        let starsHTML = "";
+        for (let i = 1; i <= 5; i++) {
+          if (i <= review.rating) {
+            starsHTML += '<i data-lucide="star" class="w-3 h-3 fill-yellow-500 text-yellow-500 inline-block"></i> ';
+          } else {
+            starsHTML += '<i data-lucide="star" class="w-3 h-3 text-zinc-850 inline-block"></i> ';
+          }
+        }
+
+        div.innerHTML = `
+          <div class="flex justify-between items-center">
+            <div>
+              <h4 class="text-xs font-mono uppercase text-zinc-300">${review.author}</h4>
+              <p class="text-[9px] text-zinc-600 font-mono mt-0.5">${review.date} • ${review.category}</p>
+            </div>
+            <div class="flex">${starsHTML}</div>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            «${review.text}»
+          </p>
+        `;
+        
+        parent.insertBefore(div, parent.firstChild);
+      });
+
+      // Rerender Lucide icons for injected reviews elements
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
